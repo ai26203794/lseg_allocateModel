@@ -1,0 +1,13 @@
+metric,mode,value
+down_mine,real,535
+down_mine,nom,602
+edu_mine,real,1146
+edu_mine,nom,1878
+need65_90,real,2657
+need65_90,nom,5985
+need65_100,real,3801
+need65_100,nom,8560
+surplus_20s,real,119
+surplus_20s,nom,124
+nisa_full_age,real,41
+nisa_full_age,nom,41
