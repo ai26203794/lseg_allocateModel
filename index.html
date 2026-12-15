@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ペルソナ1 ライフプランと資産運用</title>
+<title>ペルソナ ライフプランと資産運用</title>
 <meta name="claude:search" content="共働き世帯のライフプランとNISA資産運用のシミュレーション。妻の資産の内訳、親と子どものポートフォリオの円グラフ、家族4人の資産推移、収支と支出の内訳、下振れ時の資産をグラフで示し、変数設定タブで期待リターンや贈与額を変えて再計算できます。">
 <style>
 :root{--color-fg:#1f2328;--color-fg-muted:#656d76;--color-bg:#ffffff;--color-panel:#f6f8fa;--color-border-line:#d8dee4;--color-ok:#1a7f37;--color-bad:#cf222e;
@@ -94,7 +94,7 @@ body{margin:0;background:var(--color-bg)}
 <div class="wrap">
 <div class="lp" data-read lang="ja">
   <header id="top">
-    <h1 class="lp-title">ペルソナ1 ライフプランと資産運用</h1>
+    <h1 class="lp-title">ペルソナ ライフプランと資産運用</h1>
     <p class="lp-lead">食品メーカー勤務の妻（2026年に25歳）と1歳上の夫、29歳で長男・32歳で長女、31歳で6,000万円の住宅を購入する共働き世帯です。夫婦それぞれNISAで積み立て（25〜39歳は月5万円、40〜64歳は月10万円）、子どもにはこどもNISAと生前贈与で資産を移していきます。グラフにカーソルを合わせると数値が出ます。</p>
     <div class="lp-mode"><span>金額の表示</span><select class="dash-select" data-modetoggle aria-label="金額の表示"><option value="real">実質（2026年の物価に換算）</option><option value="nom">名目（その年の金額）</option></select><span class="lp-note">前提の数値は「変数設定」タブで変えられます。</span></div>
     <nav class="lp-tabs" role="tablist"><button type="button" role="tab" data-tabbtn="p1" aria-selected="true">ポートフォリオと資産推移</button><button type="button" role="tab" data-tabbtn="p2" aria-selected="false">投資以外の収支</button><button type="button" role="tab" data-tabbtn="p3" aria-selected="false">Appendix</button><button type="button" role="tab" data-tabbtn="p4" aria-selected="false">変数設定</button></nav>
@@ -137,36 +137,10 @@ body{margin:0;background:var(--color-bg)}
     </div>
   </section>
 
-  <section id="p-kids-pf">
-    <h2>子どもの危険資産ポートフォリオ（こどもNISA）</h2>
-    <p class="lp-sub">こどもNISAはつみたて投資枠の対象商品だけを定額で積み立てます。どの証券会社で口座を開いても買えるeMAXIS Slimの3本でそろえ、比率を入力すると期待リターンを計算します。国内株式は親の採用案にそろえてTOPIXにしました。期待リターンとボラティリティはJ.P.モルガン2027年LTCMA（円ベース）、複利の目安は採用案の5.9%を基準に、配分による差（算術−σ²÷2−信託報酬の差）を足し引きしたものです。実質は名目−インフレ率2%。</p>
-  </section>
-  <section id="pf-main" class="lp-pfgrid">
-    <div class="lp-pfleft">
-      <div class="lp-chart lp-pfpie" data-draw="pfpie" data-source="funds" role="img" aria-label="配分の円グラフ"></div>
-      <div class="lp-pfinputs">
-        <label><i class="lp-sw bar" data-pflegend="0"></i><span>全世界株式（MSCI ACWI）</span><input type="number" min="0" max="100" step="5" data-pf="acwi" aria-label="全世界株式の比率"><span>%</span></label>
-        <label><i class="lp-sw bar" data-pflegend="1"></i><span>国内株式（TOPIX）</span><input type="number" min="0" max="100" step="5" data-pf="topix" aria-label="国内株式の比率"><span>%</span></label>
-        <label><i class="lp-sw bar" data-pflegend="2"></i><span>新興国株式（MSCIエマージング）</span><input type="number" min="0" max="100" step="5" data-pf="em" aria-label="新興国株式の比率"><span>%</span></label>
-        <p class="lp-warn" data-draw="pfval" data-metric="sum"></p>
-        <button type="button" class="lp-btn" data-pfreset>初期値（40:40:20）に戻す</button>
-      </div>
-    </div>
-    <div class="lp-pfright">
-      <div class="lp-cards">
-        <div class="lp-card"><span class="lp-card-label">期待リターン（算術・名目）</span><span class="lp-card-value" data-draw="pfval" data-metric="arith">—</span></div>
-        <div class="lp-card"><span class="lp-card-label">年率ボラティリティ（相関を考慮）</span><span class="lp-card-value" data-draw="pfval" data-metric="sd">—</span></div>
-        <div class="lp-card"><span class="lp-card-label">加重平均の信託報酬</span><span class="lp-card-value" data-draw="pfval" data-metric="fee">—</span></div>
-        <div class="lp-card"><span class="lp-card-label">複利の目安（名目／実質）</span><span><span class="lp-card-value" data-draw="pfval" data-metric="comp">—</span><span class="lp-unit"> ／ </span><span class="lp-card-value" data-draw="pfval" data-metric="compReal">—</span></span></div>
-      </div>
-      <p class="lp-note">変数設定タブの「子どもの口座」で「A」を選ぶと、この複利の目安（名目）が子どもの口座の利回りになります（比率を変えると各タブにすぐ反映）。</p>
-      <div class="lp-tablewrap"><table data-draw="pftable" data-source="funds" data-set="all" data-row-key="key"></table></div>
-      <p class="lp-note">信託報酬は運用会社・販売会社の公表値（税込）、Lipper経費率・1年騰落率（2025年3月末〜2026年3月末）・純資産・資金流出入・Lipperスコア（収益一貫性／経費率／トータルリターン／元本保全性）はLSEGリッパー資料（2026年3月時点）より。—は資料にデータがない項目です。</p>
-    </div>
-  </section>
-
   <section id="gx-family">
     <h2>家族4人の資産（妻の年齢で5年おき）</h2>
+    <div class="lp-simrow"><b>年間贈与額</b><span>妻が</span><select class="dash-select" data-sim="gf" aria-label="増やし始める妻の年齢"><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option></select><span>歳から、妻の年間の贈与額を</span><input class="lp-num" type="number" min="0" max="2000" step="10" data-sim="gm" aria-label="妻の年間の贈与額（万円）"><span>万円に増やす</span></div>
+    <p class="lp-note">ここで変えた贈与額は全タブに反映されます（贈与税の税率表は「変数設定」タブで変更）。</p>
     <p class="lp-sub">妻・夫は資産合計、長男・長女はNISAと課税口座の評価額の合計です。棒の上の%は家族4人の資産のうち子ども2人の分の割合です。相続（親が亡くなったときの資産の移転）は含めていません。</p>
     <div class="lp-legend"><span><i class="lp-sw bar" data-famlegend="2"></i>妻</span><span><i class="lp-sw bar" data-famlegend="3"></i>夫</span><span><i class="lp-sw bar" data-famlegend="4"></i>長男</span><span><i class="lp-sw bar" data-famlegend="5"></i>長女</span></div>
     <div class="lp-chart" data-draw="family" data-source="alloc_gx" role="img" aria-label="贈与を増やした場合の家族4人の資産を妻の年齢5年おきに並べた棒グラフ"></div>
@@ -203,11 +177,12 @@ body{margin:0;background:var(--color-bg)}
   <section id="kids-stress">
     <h2>下振れ時の正味の資産（安全資産＋危険資産×（1−下落率））</h2>
     <p class="lp-sub">その年の年末に株式が過去の暴落並みに下がった直後の評価額です（贈与を増やした場合・子どもの資産は含めていません）。下落率は全世界株式の円ベースの目安で、関税ショック（2025年）約21%、コロナ・ショック（2020年）約34%、リーマン・ショック（2007〜09年）約60%（米ドル建て約58%に円高の影響を加えた概算）。過去の例ではいずれも数か月〜5年程度で高値を回復しており、売らなければ損失は確定しません。上の線と下の線の差が、売らずに耐える必要がある金額です。</p>
-    <div class="lp-legend"><span><i class="lp-sw" data-slegend="0"></i>通常（下落なし）</span><span><i class="lp-sw" data-slegend="1"></i>関税ショック級（危険資産−21%）</span><span><i class="lp-sw" data-slegend="2"></i>コロナ級（−34%）</span><span><i class="lp-sw" data-slegend="3"></i>リーマン級（−60%）</span></div>
+    <div class="lp-legend"><span><i class="lp-sw" data-slegend="0"></i>通常（下落なし）</span><span><i class="lp-sw" data-slegend="1"></i>関税ショック級（危険資産−21%）</span><span><i class="lp-sw" data-slegend="2"></i>コロナ級（−34%）</span><span><i class="lp-sw" data-slegend="3"></i>リーマン級（−60%）</span><span><i class="lp-sw" style="background:var(--color-fg);height:3px"></i>必要資産（灰色の範囲）</span></div>
+    <p class="lp-note">必要資産は、その年の年末から100歳までに本人の収入（給与・退職金・年金）で足りない生活費・医療費・介護費の合計です。贈与は含めず、運用益もゼロとした保守的な目安で、線が灰色の範囲より上にあれば、その下落が起きても運用せずに100歳まで生活費をまかなえます。下落は回復しない前提のため、実際には数か月〜数年で戻る分だけ余裕があります。</p>
     <h3 class="lp-h3">妻</h3>
-    <div class="lp-chart lp-chart-s" data-draw="stress" data-source="alloc_gx" data-who="妻" role="img" aria-label="妻の資産の下振れ時の推移"></div>
+    <div class="lp-chart lp-chart-s" data-draw="stress" data-source="alloc_gx" data-who="妻" data-need="w" role="img" aria-label="妻の資産の下振れ時の推移"></div>
     <h3 class="lp-h3">夫</h3>
-    <div class="lp-chart lp-chart-s" data-draw="stress" data-source="alloc_gx_h" data-who="夫" role="img" aria-label="夫の資産の下振れ時の推移"></div>
+    <div class="lp-chart lp-chart-s" data-draw="stress" data-source="alloc_gx_h" data-who="夫" data-need="h" role="img" aria-label="夫の資産の下振れ時の推移"></div>
   </section>
 
   <section id="st-chart">
@@ -227,7 +202,6 @@ body{margin:0;background:var(--color-bg)}
     <h2>運用の前提</h2>
     <div class="lp-simrow"><b>危険資産の期待リターン</b><select class="dash-select" data-sim="r" aria-label="危険資産の期待リターン"><option value="0">0%</option><option value="0.005">0.5%</option><option value="0.01">1%</option><option value="0.015">1.5%</option><option value="0.02">2%</option><option value="0.025">2.5%</option><option value="0.03">3%</option><option value="0.035">3.5%</option><option value="0.04">4%</option><option value="0.045">4.5%</option><option value="0.05">5%</option><option value="0.055">5.5%</option><option value="0.059">5.9%（採用案・初期値）</option><option value="0.06">6%</option><option value="0.065">6.5%</option><option value="0.07">7%</option><option value="0.075">7.5%</option><option value="0.08">8%</option><option value="0.085">8.5%</option><option value="0.09">9%</option><option value="0.095">9.5%</option><option value="0.1">10%</option></select><span>（親・名目・年。採用案の複利の目安5.9%が初期値）</span></div>
     <div class="lp-simrow"><b>退職前後のリスク低減</b><select class="dash-select" data-sim="gs" aria-label="リスクを下げ始める年齢"><option value="55">55歳</option><option value="60">60歳（初期値）</option><option value="65">65歳</option></select><span>から15年かけて、株式の比率を88%から</span><select class="dash-select" data-sim="ge" aria-label="最後の株式比率"><option value="88">88%のまま（下げない）</option><option value="70">70%</option><option value="50">50%（初期値）</option><option value="30">30%</option></select><span>へ（減った分は先進国債券。期待リターンもJ.P.モルガンの前提で下がる）</span></div>
-    <div class="lp-simrow"><b>子どもの口座</b><select class="dash-select" data-sim="kp" aria-label="子どもの口座のポートフォリオ"><option value="1">A：全世界4・TOPIX4・新興国2（初期値）</option><option value="2">B：親と同じ（採用案）</option></select><span>（Aは「ポートフォリオと資産推移」タブの子どもの配分から計算）</span></div>
   </section>
   <section id="p-set-cash">
     <h2>積立と現金</h2>
@@ -267,7 +241,7 @@ body{margin:0;background:var(--color-bg)}
 <script>
 (function(){
   // 試算の前提（assumptions.json から gen.py が書き込み）
-  const SP = {"w_start": 300, "h_start": 300, "monthly_before": 5, "monthly_after": 10, "switch_age": 40, "h_retire_age": 64, "w_retire_age": 64, "to_age": 65, "kids_to_age": 100, "kd": {"w": [31, 33, 2], "h": [32, 34, 2], "start": 3}, "cash_from": 60, "cash_months": 24, "stock": {"monthly": 1, "min_monthly": 5, "to_age": 60, "div": 0.015, "g": 0.02}, "gx": {"from": 60, "amt": 270, "ded": 110, "br": [[200, 0.1], [400, 0.15], [600, 0.2], [1000, 0.3], [1500, 0.4], [3000, 0.45], [4500, 0.5], [null, 0.55]]}, "glide": {"from": 60, "span": 15, "eq0": 88.26, "eq1": 50, "ends": {"88": 0.0, "70": 0.001585, "50": 0.004803, "30": 0.009573}}, "kp": {"default": "A", "rate_A": 0.060871}, "jpm": {"a": {"world": {"arith": 6.9, "vol": 19.89}, "japan": {"arith": 8.18, "vol": 18.05}, "bond": {"arith": 3.68, "vol": 4.05}, "gold": {"arith": 4.29, "vol": 15.87}, "em": {"arith": 6.88, "vol": 21.91}}, "corr": {"world|japan": 0.85, "world|bond": -0.13, "world|gold": 0.15, "world|em": 0.86, "japan|bond": -0.12, "japan|gold": 0.1, "japan|em": 0.75, "bond|gold": -0.06, "bond|em": -0.13, "gold|em": 0.25}, "fee": {"world": 0.05775, "japan": 0.143, "bond": 0.187, "gold": 0.1838, "em": 0.1518}, "adopt": {"world": 0.6178, "japan": 0.2648, "bond": 0.0674, "gold": 0.05}, "comp": 5.9}, "safe_rate": 0.015, "risky_rate": 0.059, "kids": {"birth_ages": [29, 32], "annual": 60, "cap": 600, "max_child_age": 17, "adult_from": 18, "adult_annual": 120, "total_cap": 1800, "gift_free": 110, "gift_tax_rate": 0.1, "after_annual": 110, "after_mode": 1}};
+  const SP = {"w_start": 300, "h_start": 300, "monthly_before": 5, "monthly_after": 10, "switch_age": 40, "h_retire_age": 64, "w_retire_age": 64, "to_age": 65, "kids_to_age": 100, "kd": {"w": [31, 33, 2], "h": [32, 34, 2], "start": 3}, "cash_from": 60, "cash_months": 24, "stock": {"monthly": 1, "min_monthly": 5, "to_age": 60, "div": 0.015, "g": 0.02}, "gx": {"from": 60, "amt": 270, "ded": 110, "br": [[200, 0.1], [400, 0.15], [600, 0.2], [1000, 0.3], [1500, 0.4], [3000, 0.45], [4500, 0.5], [null, 0.55]]}, "glide": {"from": 60, "span": 15, "eq0": 88.26, "eq1": 50, "ends": {"88": 0.0, "70": 0.001585, "50": 0.004803, "30": 0.009573}}, "kp": {"default": "B", "rate_A": 0.060871}, "jpm": {"a": {"world": {"arith": 6.9, "vol": 19.89}, "japan": {"arith": 8.18, "vol": 18.05}, "bond": {"arith": 3.68, "vol": 4.05}, "gold": {"arith": 4.29, "vol": 15.87}, "em": {"arith": 6.88, "vol": 21.91}}, "corr": {"world|japan": 0.85, "world|bond": -0.13, "world|gold": 0.15, "world|em": 0.86, "japan|bond": -0.12, "japan|gold": 0.1, "japan|em": 0.75, "bond|gold": -0.06, "bond|em": -0.13, "gold|em": 0.25}, "fee": {"world": 0.05775, "japan": 0.143, "bond": 0.187, "gold": 0.1838, "em": 0.1518}, "adopt": {"world": 0.6178, "japan": 0.2648, "bond": 0.0674, "gold": 0.05}, "comp": 5.9}, "safe_rate": 0.015, "risky_rate": 0.059, "kids": {"birth_ages": [29, 32], "annual": 60, "cap": 600, "max_child_age": 17, "adult_from": 18, "adult_annual": 120, "total_cap": 1800, "gift_free": 110, "gift_tax_rate": 0.1, "after_annual": 110, "after_mode": 1}};
   const fmt = d3.format(',.0f');
   // 系列の色はページで固定（claude.ai と GitHub Pages で同じ色にする）。値は style.css の --lp-c0〜5
   const C = (i) => `var(--lp-c${i})`;
@@ -414,24 +388,28 @@ body{margin:0;background:var(--color-bg)}
   }
   // 下振れ時の正味の資産：安全資産＋危険資産×（1−下落率）
   const STRESS = [{d: 0, label: '通常（下落なし）', c: 0, da: null}, {d: 0.21, label: '関税ショック級（−21%）', c: 3, da: '6 3'}, {d: 0.34, label: 'コロナ級（−34%）', c: 1, da: '6 3'}, {d: 0.60, label: 'リーマン級（−60%）', c: 4, da: '6 3'}];
-  function stressChart(el, rows, C, who){
+  function stressChart(el, rows, C, who, need = null){
     el.replaceChildren();
     const sfx = '_' + modeOf();
     const R = rows.map((d) => { const safe = num(d['safe' + sfx]) || 0, risky = (num(d['nisa' + sfx]) || 0) + (num(d['taxable' + sfx]) || 0);
-      const o = {age: +d.age, year: d.year, safe, risky}; const eq = (num(d.eqs) ?? 100) / 100; o.eq = eq; STRESS.forEach((s, i) => { o['s' + i] = safe + risky * (1 - s.d * eq); }); return o; });
+      const o = {age: +d.age, year: d.year, safe, risky}; const eq = (num(d.eqs) ?? 100) / 100; o.eq = eq; STRESS.forEach((s, i) => { o['s' + i] = safe + risky * (1 - s.d * eq); }); if (need) o.need = need[o.age] ?? null; return o; });
     const W = el.clientWidth || 600, H = 300, m = {t: 12, r: 12, b: 28, l: 64};
     const x = d3.scaleLinear().domain(d3.extent(R, (d) => d.age)).range([m.l + 18, W - m.r - 14]);
-    const y = d3.scaleLinear().domain([0, d3.max(R, (d) => d.s0)]).nice().range([H - m.b, m.t]);
+    const y = d3.scaleLinear().domain([0, d3.max(R, (d) => Math.max(d.s0, d.need || 0))]).nice().range([H - m.b, m.t]);
     const svg = svgOf(el, W, H, who + 'の下振れ時の正味の資産のグラフ');
     const lo = R[0].age, hi = R[R.length - 1].age;
     axes(svg, x, y, W, H, m, d3.range(Math.ceil(lo / 5) * 5, hi + 1, W < 760 ? 10 : 5));
+    // 必要資産：その年以降100歳までの収支（収入−支出、贈与を除く）の不足の合計。運用益ゼロとした保守的な目安
+    if (need) { const N = R.filter((d) => d.need !== null && d.need > 0);
+      svg.append('path').datum(N).style('fill', 'var(--cds-chart-reference)').style('opacity', 0.22).attr('d', d3.area().x((d) => x(d.age)).y0(y(0)).y1((d) => y(d.need)));
+      svg.append('path').datum(N).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 2.5).attr('d', d3.line().x((d) => x(d.age)).y((d) => y(d.need))); }
     STRESS.forEach((s, i) => { const p = svg.append('path').datum(R).attr('fill', 'none').style('stroke', C(s.c)).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.age)).y((d) => y(d['s' + i]))); if (s.da) p.attr('stroke-dasharray', s.da); });
     const tip = tipBox(el), guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
       .on('mousemove', (ev) => { const a = Math.round(x.invert(d3.pointer(ev)[0])); const d = R.find((r) => r.age === a); if (!d) return;
         guide.attr('x1', x(a)).attr('x2', x(a)).style('opacity', 1);
         showTip(el, tip, x(a), [{text: `${who}${d.age}歳末（${d.year}年）・${modeOf() === 'nom' ? '名目' : '実質'}`}, {text: `安全資産 ${fmt(d.safe)}万円・危険資産 ${fmt(d.risky)}万円`, ev: true}]
-          .concat(STRESS.map((s, i) => ({text: `${s.label} ${fmt(d['s' + i])}万円`})))); })
+          .concat(STRESS.map((s, i) => ({text: `${s.label} ${fmt(d['s' + i])}万円`}))).concat(need && d.need !== null ? [{text: `必要資産 ${fmt(Math.max(0, d.need))}万円`, ev: true}] : [])); })
       .on('mouseleave', () => { tip.hidden = true; guide.style('opacity', 0); });
   }
   // 家族4人の資産（妻の年齢で5年おき）。妻・夫は資産合計、子どもはこどもNISA→成人のNISAの評価額
@@ -618,7 +596,7 @@ body{margin:0;background:var(--color-bg)}
     const sync = () => document.querySelectorAll('[data-sim]').forEach((el) => { const [p, k] = el.getAttribute('data-sim').split('.'); el.value = String(k ? SIMSET[p][k] : SIMSET[p]); });
     document.querySelectorAll('[data-sim]').forEach((el) => el.addEventListener('change', () => {
       const [p, k] = el.getAttribute('data-sim').split('.'); if (k) SIMSET[p][k] = +el.value; else SIMSET[p] = +el.value;
-      SIMCACHE = null; redraw();
+      SIMCACHE = null; sync(); redraw();
     }));
     document.querySelectorAll('[data-simreset]').forEach((b) => b.addEventListener('click', () => { SIMSET = JSON.parse(JSON.stringify(SIMDEF)); SIMCACHE = null; sync(); redraw(); }));
     sync();
@@ -784,7 +762,13 @@ body{margin:0;background:var(--color-bg)}
     talloc: (el, get) => { const s = get(el.getAttribute('data-source') || 'alloc'); if (s.status !== 'ok') return el.replaceChildren();
       table(el, s.data, [['age', '年齢', ''], ['year', '年', ''], ['surplus', '収支', 'm'], ['invest', '危険資産への積立', 'm'], ['sell', '危険資産の売却', 'm'], ['safe_p', '①安全資産 元本', 'm'], ['safe_i', '④安全資産 利息', 'm'],
         ['nisa_p', '②NISA 元本', 'm'], ['nisa_g', '⑤NISA 運用益', 'm'], ['tax_p', '③課税口座 元本', 'm'], ['tax_g', '⑥課税口座 運用益', 'm'], ['total', '合計', 'm'], ['risky_pct', '危険資産の割合（%）', 'n'], ['gift_w', 'こどもNISA 妻の贈与', 'm'], ['gift_h', '同 夫の贈与', 'm'], ['kids', '子ども2人の資産', 'm'], ['diff', 'こどもNISAなしとの差', 'm'], ['event', 'イベント', 'w']]); },
-    stress: (el, get, C) => { const s = get(el.getAttribute('data-source') || 'alloc'); if (s.status !== 'ok') return notReady(el, s); stressChart(el, s.data, C, el.getAttribute('data-who') || '妻'); },
+    stress: (el, get, C) => { const s = get(el.getAttribute('data-source') || 'alloc'); if (s.status !== 'ok') return notReady(el, s);
+      // data-need="w|h" なら必要資産の線を重ねる（alloc_base の本人の収支から計算）
+      let need = null; const nw = el.getAttribute('data-need'), b = nw ? get('alloc_base') : null;
+      if (b && b.status === 'ok') { need = {}; const col = nw + '_surplus', off = nw === 'h' ? 1 : 0, nom = modeOf() === 'nom';
+        let acc = 0; for (let i = b.data.length - 1; i >= 0; i--) { const d = b.data[i], a = +d.wife_age + off;
+          need[a] = nom ? acc * (+d.defl) : acc; acc -= (+d[col]) / (+d.defl); } }
+      stressChart(el, s.data, C, el.getAttribute('data-who') || '妻', need); },
     kmin: (el, get) => { const w = get('alloc_kids'), h = get('alloc_kids_h'); if (w.status !== 'ok' || h.status !== 'ok') return notReady(el, w.status !== 'ok' ? w : h); el.replaceChildren();
       const sfx = '_' + modeOf(), hs = {}; h.data.forEach((d) => { hs[+d.age - 1] = +d['safe' + sfx]; });
       let best = null; w.data.forEach((d) => { const a = +d.age; if (a < 31 || a > 37) return; const v = +d['safe' + sfx] + (hs[a] || 0); if (!best || v < best.v) best = {a, v}; });
